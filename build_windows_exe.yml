@@ -1,0 +1,48 @@
+name: Build Windows EXE (Nuitka)
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - 'viper_sd4_interactive_cli_v14.py'
+      - '.github/workflows/build_windows_exe.yml'
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies and Nuitka
+        run: |
+          python -m pip install --upgrade pip
+          pip install nuitka zstandard ordered-set
+
+      - name: Compile EXE with Nuitka
+        run: |
+          python -m nuitka `
+            --onefile `
+            --standalone `
+            --assume-yes-for-downloads `
+            --remove-output `
+            --output-dir=dist `
+            --output-filename=ViperSD4_Interactive_CLI.exe `
+            viper_sd4_interactive_cli_v14.py
+
+      - name: Upload Windows EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ViperSD4_Interactive_CLI-windows-x64
+          path: dist/ViperSD4_Interactive_CLI.exe
+          retention-days: 30

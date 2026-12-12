@@ -38,7 +38,7 @@ jobs:
             --remove-output `
             --output-dir=dist `
             --output-filename=ViperSD4_Interactive_CLI.exe `
-            viper_sd4_interactive_cli_v14.py
+            viper_sd4_interactive_cli.py
 
       - name: Upload Windows EXE artifact
         uses: actions/upload-artifact@v4
